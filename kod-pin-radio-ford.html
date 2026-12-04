@@ -85,7 +85,14 @@ footer{background:var(--night);color:#9fb0bf;font-size:.9rem}footer .wrap{displa
 .pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);font-size:.95rem}
 .pay b{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem}
 .chip{font:600 .9rem/1 var(--body);padding:.45em .7em;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
-@media (max-width:820px){.ways{grid-template-columns:1fr}}
+.lh{font-size:1.5rem;text-transform:uppercase;margin:28px 0 12px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.label{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.label img{display:block;width:100%;height:auto}
+.label figcaption{padding:14px 18px;color:var(--muted)}
+.label figcaption b{color:var(--fg)}
+.label .n{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9em;margin:0 .2em}
+@media (max-width:820px){.ways,.labels{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -115,12 +122,20 @@ footer{background:var(--night);color:#9fb0bf;font-size:.9rem}footer .wrap{displa
 <section class="hero" style="padding:0">
   <div class="wrap">
     <p class="crumbs"><a href="/">SleschGPS</a> / Kod PIN do radia Ford</p>
+    <div class="split">
+    <div>
     <h1>Kod PIN do <em>radia Ford</em></h1>
     <p class="lead">Radio po odłączeniu akumulatora albo wymianie pokazuje „CODE” lub „KEYCODE” i nie chce grać? Wygeneruję kod z numeru seryjnego radia. Zwykle dostajesz go w ciągu 5 minut od wysłania zdjęcia naklejki.</p>
     <p class="price">18,99 zł <small>za kod</small></p>
     <div class="ctas">
       <a class="btn btn-wa" href="https://wa.me/48504789595" target="_blank" rel="noopener">Wyślij zdjęcie przez WhatsApp</a>
       <a class="btn btn-allegro" href="https://allegro.pl/oferta/kod-do-radia-pin-w-5min-ford-nx-fx-17558954113" target="_blank" rel="noopener">Kup na Allegro</a>
+    </div>
+    </div>
+    <figure class="shot">
+      <img src="/radio-ford.jpg" alt="Fabryczne radio Ford z nawigacją w desce rozdzielczej" width="900" height="798" loading="eager">
+      <figcaption>Fabryczne radio Ford</figcaption>
+    </figure>
     </div>
   </div>
 </section>
@@ -137,9 +152,20 @@ footer{background:var(--night);color:#9fb0bf;font-size:.9rem}footer .wrap{displa
       </div>
       <div class="card"><h2>Skąd wziąć numer</h2><ul>
 <li>Numer seryjny jest na naklejce na obudowie radia. Zwykle trzeba radio wysunąć z deski.</li>
-<li>Zrób wyraźne zdjęcie całej naklejki, tak żeby numer był czytelny.</li>
+<li>Zrób wyraźne zdjęcie całej naklejki, tak żeby numery z przykładów poniżej były czytelne.</li>
 <li>Nie zgaduj kodu. Po kilku błędnych próbach radio może się zablokować na dłużej.</li>
       </ul></div>
+    </div>
+    <h3 class="lh">Przykłady naklejek</h3>
+    <div class="labels">
+    <figure class="label">
+      <img src="/naklejka-ford-v.jpg" alt="Naklejka Ford Audio Systems z zaznaczonym numerem seryjnym zaczynającym się na V" width="900" height="598" loading="lazy">
+      <figcaption><b>Starsze radia (naklejka „Ford Audio Systems”).</b> Potrzebny jest <span class="n">1</span> numer zaczynający się na V (albo M). Część numeru zamazałem.</figcaption>
+    </figure>
+    <figure class="label">
+      <img src="/naklejka-ford.jpg" alt="Naklejka na obudowie radia Ford z zaznaczonymi numerami: 1 – numer zaczynający się na C7E, 2 – numer 7 612" width="900" height="427" loading="lazy">
+      <figcaption><b>Nowsze radia.</b> Muszą być czytelne: <span class="n">1</span> numer zaczynający się na C7E oraz <span class="n">2</span> numer zaczynający się na 7 612. Część numeru zamazałem.</figcaption>
+    </figure>
     </div>
   </div>
 </section>
