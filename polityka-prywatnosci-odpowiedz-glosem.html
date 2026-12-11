@@ -45,7 +45,7 @@
 <!-- ===================== POLSKI ===================== -->
 <section class="lang-block" id="pl" lang="pl">
   <h2>Polityka prywatności – Odpowiedz głosem</h2>
-  <p class="small">Obowiązuje od: 7 grudnia 2026 r.</p>
+  <p class="small">Obowiązuje od: 11 grudnia 2026 r.</p>
 
   <h3>1. Kto odpowiada za aplikację</h3>
   <p>Slesch Beniamin Dziura, ul. Włosiankarska 15/37, 23-400 Biłgoraj, Polska.<br>
@@ -53,7 +53,8 @@
 
   <h3>2. Najważniejsze w skrócie</h3>
   <ul>
-    <li>Aplikacja <strong>nie wysyła Twoich danych na nasze serwery</strong> – nie mamy żadnego serwera, który by je zbierał.</li>
+    <li>Treść wiadomości, kontakty, hasła do poczty i nagrania <strong>nigdy nie trafiają na nasz serwer</strong>.</li>
+    <li>Nasz serwer licencji zna tylko <strong>zaszyfrowany identyfikator zegarka</strong>, kod zegarka i stan licencji (szczegóły w pkt 5). Przy zakupie dochodzą dane zamówienia z PayPal.</li>
     <li>Wiadomości, kontakty, hasła do poczty i nagrania są przetwarzane <strong>tylko na Twoim telefonie i zegarku</strong>.</li>
     <li>Aplikacja <strong>nie zawiera reklam</strong>, nie korzysta z narzędzi analitycznych ani śledzących i nie sprzedaje żadnych danych.</li>
   </ul>
@@ -76,27 +77,38 @@
     <li><strong>Twoja poczta i komunikatory</strong> – odpowiedzi trafiają do odbiorców przez Twój serwer poczty, sieć komórkową (SMS) albo aplikację Messenger / WhatsApp.</li>
   </ul>
 
-  <h3>5. Kontakt z nami („Zgłoś problem”, „Zaproponuj pomysł”)</h3>
-  <p>Przyciski w aplikacji otwierają Twoją aplikację pocztową z gotowym e-mailem. Zanim go wyślesz, widzisz całą treść. E-mail zawiera informacje techniczne: wersję aplikacji, model telefonu i zegarka, wersję Androida, język, stan połączenia i liczniki powiadomień – <strong>bez haseł i bez treści Twoich wiadomości</strong>. Nic nie jest wysyłane automatycznie. Otrzymane e-maile wykorzystujemy wyłącznie do odpowiedzi i poprawiania aplikacji (podstawa: art. 6 ust. 1 lit. f RODO – nasz prawnie uzasadniony interes) i przechowujemy je tylko tak długo, jak to potrzebne do załatwienia zgłoszenia.</p>
-
-  <h3>6. Twoje prawa i usuwanie danych</h3>
+  <h3>5. Licencja, okres próbny i zakup</h3>
+  <p>Aplikacja na zegarek ma bezpłatny okres próbny, a pełną wersję kupuje się na stronie <a href="https://zegarek.nawigacje-bilgoraj.pl">zegarek.nawigacje-bilgoraj.pl</a>. Aby okres próbny działał uczciwie (bez odnawiania przez ponowną instalację), zegarek przy uruchomieniu łączy się – przez aplikację Garmin Connect na telefonie – z naszym serwerem licencji.</p>
   <ul>
-    <li>Wszystkie dane aplikacji usuniesz, odinstalowując ją albo wybierając w ustawieniach Androida: Aplikacje → Odpowiedz głosem → Pamięć → Wyczyść dane.</li>
-    <li>Uprawnienia (powiadomienia, SMS, mikrofon itp.) możesz w każdej chwili cofnąć w ustawieniach telefonu.</li>
-    <li>W sprawie e-maili, które do nas wysłałeś, masz prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu – napisz na <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</li>
+    <li><strong>Co zapisujemy o zegarku:</strong> skrót (hash SHA-256 z tajnym kluczem) identyfikatora, który Garmin nadaje aplikacji na danym zegarku – samego identyfikatora nie przechowujemy; kod zegarka (np. K7Q2-9XMF); datę rozpoczęcia okresu próbnego; stan licencji; model zegarka, język, wersję aplikacji; kraj (ustalony z adresu IP – samego adresu IP nie zapisujemy) oraz datę ostatniego sprawdzenia. Nie zapisujemy imienia, numeru telefonu, treści wiadomości ani lokalizacji.</li>
+    <li><strong>Zakup:</strong> zapisujemy numer zamówienia PayPal, kwotę, walutę, datę, adres e-mail płacącego (przekazany przez PayPal) oraz treść i czas oświadczenia o zgodzie na natychmiastowe dostarczenie licencji. Danych karty ani hasła PayPal nie otrzymujemy.</li>
+    <li><strong>Potwierdzenie zakupu</strong> wysyłamy e-mailem na adres z PayPal.</li>
+    <li><strong>Cele i podstawy:</strong> udzielenie licencji i okres próbny – art. 6 ust. 1 lit. b RODO (umowa); zapobieganie ponownemu wykorzystaniu okresu próbnego i proste statystyki (liczba zegarków, modele, kraje) – art. 6 ust. 1 lit. f (nasz prawnie uzasadniony interes); przechowywanie danych zamówień – art. 6 ust. 1 lit. c (obowiązki podatkowe i rachunkowe).</li>
+    <li><strong>Jak długo:</strong> dane licencji – przez czas korzystania z aplikacji; na żądanie usuniemy je, ale skrót identyfikatora i datę rozpoczęcia okresu próbnego możemy zachować, aby okres próbny nie był przyznawany ponownie. Dane zamówień – 5 lat od końca roku, w którym nastąpiła płatność (przepisy podatkowe).</li>
+    <li><strong>Komu powierzamy dane:</strong> Cloudflare, Inc. (serwer i baza danych licencji – baza w regionie Europy Wschodniej), Resend (wysyłka e-maili z potwierdzeniem – region UE). Firmy te mogą mieć siedzibę w USA; przekazanie odbywa się na podstawie standardowych klauzul umownych UE lub ram EU–US Data Privacy Framework. Płatności obsługuje <strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong> jako odrębny administrator – obowiązuje <a href="https://www.paypal.com/pl/legalhub/privacy-full" rel="noopener">polityka prywatności PayPal</a>.</li>
   </ul>
 
-  <h3>7. Dzieci</h3>
+  <h3>6. Kontakt z nami („Zgłoś problem”, „Zaproponuj pomysł”)</h3>
+  <p>Przyciski w aplikacji otwierają Twoją aplikację pocztową z gotowym e-mailem. Zanim go wyślesz, widzisz całą treść. E-mail zawiera informacje techniczne: wersję aplikacji, model telefonu i zegarka, wersję Androida, język, stan połączenia i liczniki powiadomień – <strong>bez haseł i bez treści Twoich wiadomości</strong>. Nic nie jest wysyłane automatycznie. Otrzymane e-maile wykorzystujemy wyłącznie do odpowiedzi i poprawiania aplikacji (podstawa: art. 6 ust. 1 lit. f RODO – nasz prawnie uzasadniony interes) i przechowujemy je tylko tak długo, jak to potrzebne do załatwienia zgłoszenia.</p>
+
+  <h3>7. Twoje prawa i usuwanie danych</h3>
+  <ul>
+    <li>Dane zapisane na telefonie i zegarku usuniesz, odinstalowując aplikację albo wybierając w ustawieniach Androida: Aplikacje → Odpowiedz głosem → Pamięć → Wyczyść dane.</li>
+    <li>Uprawnienia (powiadomienia, SMS, mikrofon itp.) możesz w każdej chwili cofnąć w ustawieniach telefonu.</li>
+    <li>W sprawie danych licencji, zamówień i e-maili, które do nas wysłałeś (podaj kod zegarka z ekranu „Licencja”), masz prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu – z zastrzeżeniem okresów przechowywania z pkt 5. Napisz na <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</li>
+  </ul>
+
+  <h3>8. Dzieci</h3>
   <p>Aplikacja nie jest przeznaczona dla dzieci poniżej 13 lat.</p>
 
-  <h3>8. Zmiany</h3>
+  <h3>9. Zmiany</h3>
   <p>O zmianach tej polityki poinformujemy na tej stronie, zmieniając datę „Obowiązuje od”.</p>
 </section>
 
 <!-- ===================== ENGLISH ===================== -->
 <section class="lang-block" id="en" lang="en">
   <h2>Privacy Policy – Voice Reply</h2>
-  <p class="small">Effective: 7 December 2026</p>
+  <p class="small">Effective: 11 December 2026</p>
 
   <h3>1. Who is responsible</h3>
   <p>Slesch Beniamin Dziura, ul. Włosiankarska 15/37, 23-400 Biłgoraj, Poland.<br>
@@ -104,7 +116,8 @@
 
   <h3>2. In short</h3>
   <ul>
-    <li>The app <strong>does not send your data to our servers</strong> – we do not operate any server that collects it.</li>
+    <li>Message content, contacts, e-mail passwords and recordings <strong>never reach our server</strong>.</li>
+    <li>Our licence server only knows a <strong>hashed watch identifier</strong>, the watch code and the licence status (see section 5). When you buy, PayPal order data is added.</li>
     <li>Messages, contacts, e-mail passwords and recordings are processed <strong>only on your phone and watch</strong>.</li>
     <li>The app <strong>contains no ads</strong>, uses no analytics or tracking tools and does not sell any data.</li>
   </ul>
@@ -127,27 +140,38 @@
     <li><strong>Your mail and messengers</strong> – replies reach recipients through your mail server, the mobile network (SMS) or the Messenger / WhatsApp app.</li>
   </ul>
 
-  <h3>5. Contacting us (“Report a problem”, “Suggest an idea”)</h3>
-  <p>These buttons open your e-mail app with a prepared message. You see the full content before sending. It contains technical information: app version, phone and watch model, Android version, language, connection status and notification counters – <strong>no passwords and no content of your messages</strong>. Nothing is sent automatically. We use the e-mails we receive only to reply and to improve the app (legal basis: Art. 6(1)(f) GDPR – our legitimate interest) and keep them only as long as needed to handle your request.</p>
-
-  <h3>6. Your rights and data deletion</h3>
+  <h3>5. Licence, trial and purchase</h3>
+  <p>The watch app has a free trial; the full version is bought at <a href="https://zegarek.nawigacje-bilgoraj.pl">zegarek.nawigacje-bilgoraj.pl</a>. To keep the trial fair (no restart by reinstalling), the watch connects at start-up – through the Garmin Connect app on your phone – to our licence server.</p>
   <ul>
-    <li>You can delete all app data by uninstalling the app or in Android settings: Apps → Voice Reply → Storage → Clear data.</li>
-    <li>You can revoke permissions (notifications, SMS, microphone, etc.) at any time in your phone settings.</li>
-    <li>Regarding e-mails you sent us, you have the right of access, rectification, erasure, restriction and objection – write to <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. You may also lodge a complaint with a data protection authority (in Poland: uodo.gov.pl).</li>
+    <li><strong>What we store about the watch:</strong> a hash (SHA-256 with a secret key) of the identifier Garmin assigns to the app on that watch – the identifier itself is not stored; the watch code (e.g. K7Q2-9XMF); the trial start date; licence status; watch model, language, app version; country (derived from the IP address – the IP address itself is not stored) and the date of the last check. We do not store your name, phone number, message content or location.</li>
+    <li><strong>Purchase:</strong> we store the PayPal order number, amount, currency, date, the payer’s e-mail address (provided by PayPal) and the text and time of your consent to immediate supply of the licence. We never receive card details or your PayPal password.</li>
+    <li><strong>Purchase confirmation</strong> is sent by e-mail to your PayPal address.</li>
+    <li><strong>Purposes and legal bases:</strong> providing the licence and trial – Art. 6(1)(b) GDPR (contract); preventing repeated trials and simple statistics (number of watches, models, countries) – Art. 6(1)(f) (legitimate interest); keeping order records – Art. 6(1)(c) (tax and accounting obligations).</li>
+    <li><strong>Retention:</strong> licence data – while you use the app; on request we delete it, but we may keep the identifier hash and trial start date so the trial is not granted again. Order data – 5 years from the end of the year of payment (tax law).</li>
+    <li><strong>Processors:</strong> Cloudflare, Inc. (licence server and database – database in the Eastern Europe region), Resend (confirmation e-mails – EU region). These companies may be based in the USA; transfers rely on EU Standard Contractual Clauses or the EU–US Data Privacy Framework. Payments are handled by <strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong> as a separate controller – the <a href="https://www.paypal.com/uk/legalhub/privacy-full" rel="noopener">PayPal privacy statement</a> applies.</li>
   </ul>
 
-  <h3>7. Children</h3>
+  <h3>6. Contacting us (“Report a problem”, “Suggest an idea”)</h3>
+  <p>These buttons open your e-mail app with a prepared message. You see the full content before sending. It contains technical information: app version, phone and watch model, Android version, language, connection status and notification counters – <strong>no passwords and no content of your messages</strong>. Nothing is sent automatically. We use the e-mails we receive only to reply and to improve the app (legal basis: Art. 6(1)(f) GDPR – our legitimate interest) and keep them only as long as needed to handle your request.</p>
+
+  <h3>7. Your rights and data deletion</h3>
+  <ul>
+    <li>You can delete the data stored on your phone and watch by uninstalling the app or in Android settings: Apps → Voice Reply → Storage → Clear data.</li>
+    <li>You can revoke permissions (notifications, SMS, microphone, etc.) at any time in your phone settings.</li>
+    <li>Regarding licence data, orders and e-mails you sent us (quote the watch code from the “Licence” screen), you have the right of access, rectification, erasure, restriction, portability and objection, subject to the retention periods in section 5. Write to <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. You may also lodge a complaint with a data protection authority (in Poland: uodo.gov.pl).</li>
+  </ul>
+
+  <h3>8. Children</h3>
   <p>The app is not intended for children under 13.</p>
 
-  <h3>8. Changes</h3>
+  <h3>9. Changes</h3>
   <p>Changes to this policy will be published on this page with an updated “Effective” date.</p>
 </section>
 
 <!-- ===================== DEUTSCH ===================== -->
 <section class="lang-block" id="de" lang="de">
   <h2>Datenschutzerklärung – Sprachantwort</h2>
-  <p class="small">Gültig ab: 7. Dezember 2026</p>
+  <p class="small">Gültig ab: 11. Dezember 2026</p>
 
   <h3>1. Verantwortlicher</h3>
   <p>Slesch Beniamin Dziura, ul. Włosiankarska 15/37, 23-400 Biłgoraj, Polen.<br>
@@ -155,7 +179,8 @@
 
   <h3>2. Das Wichtigste in Kürze</h3>
   <ul>
-    <li>Die App <strong>sendet Ihre Daten nicht an unsere Server</strong> – wir betreiben keinen Server, der sie sammelt.</li>
+    <li>Nachrichteninhalte, Kontakte, E-Mail-Passwörter und Aufnahmen <strong>gelangen nie auf unseren Server</strong>.</li>
+    <li>Unser Lizenzserver kennt nur eine <strong>verschlüsselte (gehashte) Uhren-Kennung</strong>, den Uhrencode und den Lizenzstatus (siehe Abschnitt 5). Beim Kauf kommen PayPal-Bestelldaten hinzu.</li>
     <li>Nachrichten, Kontakte, E-Mail-Passwörter und Aufnahmen werden <strong>nur auf Ihrem Handy und Ihrer Uhr</strong> verarbeitet.</li>
     <li>Die App <strong>enthält keine Werbung</strong>, nutzt keine Analyse- oder Tracking-Tools und verkauft keine Daten.</li>
   </ul>
@@ -178,20 +203,31 @@
     <li><strong>Ihre E-Mail und Messenger</strong> – Antworten erreichen die Empfänger über Ihren Mailserver, das Mobilfunknetz (SMS) oder die App Messenger / WhatsApp.</li>
   </ul>
 
-  <h3>5. Kontakt mit uns („Problem melden“, „Idee vorschlagen“)</h3>
-  <p>Diese Schaltflächen öffnen Ihre E-Mail-App mit einer vorbereiteten Nachricht. Vor dem Senden sehen Sie den gesamten Inhalt. Sie enthält technische Informationen: App-Version, Handy- und Uhrenmodell, Android-Version, Sprache, Verbindungsstatus und Benachrichtigungszähler – <strong>keine Passwörter und keine Inhalte Ihrer Nachrichten</strong>. Nichts wird automatisch gesendet. Erhaltene E-Mails nutzen wir nur zur Antwort und zur Verbesserung der App (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse) und bewahren sie nur so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist.</p>
-
-  <h3>6. Ihre Rechte und Löschung</h3>
+  <h3>5. Lizenz, Testzeitraum und Kauf</h3>
+  <p>Die Uhren-App hat einen kostenlosen Testzeitraum; die Vollversion wird auf <a href="https://zegarek.nawigacje-bilgoraj.pl">zegarek.nawigacje-bilgoraj.pl</a> gekauft. Damit der Testzeitraum fair bleibt (kein Neustart durch Neuinstallation), verbindet sich die Uhr beim Start – über die Garmin Connect App auf dem Handy – mit unserem Lizenzserver.</p>
   <ul>
-    <li>Alle App-Daten löschen Sie durch Deinstallation oder in den Android-Einstellungen: Apps → Sprachantwort → Speicher → Daten löschen.</li>
-    <li>Berechtigungen (Benachrichtigungen, SMS, Mikrofon usw.) können Sie jederzeit in den Einstellungen widerrufen.</li>
-    <li>Bezüglich der E-Mails, die Sie uns gesendet haben, haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch – schreiben Sie an <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. Sie können sich auch bei einer Datenschutzaufsichtsbehörde beschweren.</li>
+    <li><strong>Was wir zur Uhr speichern:</strong> einen Hash (SHA-256 mit geheimem Schlüssel) der Kennung, die Garmin der App auf dieser Uhr zuweist – die Kennung selbst wird nicht gespeichert; den Uhrencode (z. B. K7Q2-9XMF); Beginn des Testzeitraums; Lizenzstatus; Uhrenmodell, Sprache, App-Version; Land (aus der IP-Adresse ermittelt – die IP-Adresse selbst wird nicht gespeichert) und das Datum der letzten Prüfung. Wir speichern keinen Namen, keine Telefonnummer, keine Nachrichteninhalte und keinen Standort.</li>
+    <li><strong>Kauf:</strong> wir speichern PayPal-Bestellnummer, Betrag, Währung, Datum, die E-Mail-Adresse des Zahlers (von PayPal übermittelt) sowie Text und Zeitpunkt Ihrer Zustimmung zur sofortigen Bereitstellung der Lizenz. Kartendaten oder Ihr PayPal-Passwort erhalten wir nie.</li>
+    <li><strong>Kaufbestätigung</strong> per E-Mail an Ihre PayPal-Adresse.</li>
+    <li><strong>Zwecke und Rechtsgrundlagen:</strong> Lizenz und Testzeitraum – Art. 6 Abs. 1 lit. b DSGVO (Vertrag); Verhinderung wiederholter Testzeiträume und einfache Statistiken (Anzahl der Uhren, Modelle, Länder) – Art. 6 Abs. 1 lit. f (berechtigtes Interesse); Aufbewahrung von Bestelldaten – Art. 6 Abs. 1 lit. c (steuer- und handelsrechtliche Pflichten).</li>
+    <li><strong>Speicherdauer:</strong> Lizenzdaten – solange Sie die App nutzen; auf Anfrage löschen wir sie, den Kennungs-Hash und den Beginn des Testzeitraums dürfen wir jedoch behalten, damit der Testzeitraum nicht erneut gewährt wird. Bestelldaten – 5 Jahre ab Ende des Zahlungsjahres (Steuerrecht).</li>
+    <li><strong>Auftragsverarbeiter:</strong> Cloudflare, Inc. (Lizenzserver und Datenbank – Datenbank in der Region Osteuropa), Resend (Bestätigungs-E-Mails – EU-Region). Diese Unternehmen können ihren Sitz in den USA haben; Übermittlungen erfolgen auf Grundlage der EU-Standardvertragsklauseln oder des EU-US Data Privacy Framework. Zahlungen wickelt <strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong> als eigener Verantwortlicher ab – es gilt die <a href="https://www.paypal.com/de/legalhub/privacy-full" rel="noopener">PayPal-Datenschutzerklärung</a>.</li>
   </ul>
 
-  <h3>7. Kinder</h3>
+  <h3>6. Kontakt mit uns („Problem melden“, „Idee vorschlagen“)</h3>
+  <p>Diese Schaltflächen öffnen Ihre E-Mail-App mit einer vorbereiteten Nachricht. Vor dem Senden sehen Sie den gesamten Inhalt. Sie enthält technische Informationen: App-Version, Handy- und Uhrenmodell, Android-Version, Sprache, Verbindungsstatus und Benachrichtigungszähler – <strong>keine Passwörter und keine Inhalte Ihrer Nachrichten</strong>. Nichts wird automatisch gesendet. Erhaltene E-Mails nutzen wir nur zur Antwort und zur Verbesserung der App (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse) und bewahren sie nur so lange auf, wie es für die Bearbeitung Ihrer Anfrage nötig ist.</p>
+
+  <h3>7. Ihre Rechte und Löschung</h3>
+  <ul>
+    <li>Die auf Handy und Uhr gespeicherten Daten löschen Sie durch Deinstallation oder in den Android-Einstellungen: Apps → Sprachantwort → Speicher → Daten löschen.</li>
+    <li>Berechtigungen (Benachrichtigungen, SMS, Mikrofon usw.) können Sie jederzeit in den Einstellungen widerrufen.</li>
+    <li>Bezüglich Lizenzdaten, Bestellungen und E-Mails, die Sie uns gesendet haben (bitte Uhrencode vom Bildschirm „Lizenz“ angeben), haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch – vorbehaltlich der Speicherfristen in Abschnitt 5. Schreiben Sie an <a href="mailto:sleschgps@wp.pl">sleschgps@wp.pl</a>. Sie können sich auch bei einer Datenschutzaufsichtsbehörde beschweren.</li>
+  </ul>
+
+  <h3>8. Kinder</h3>
   <p>Die App ist nicht für Kinder unter 13 Jahren bestimmt.</p>
 
-  <h3>8. Änderungen</h3>
+  <h3>9. Änderungen</h3>
   <p>Änderungen dieser Erklärung werden auf dieser Seite mit neuem Datum „Gültig ab“ veröffentlicht.</p>
 </section>
 
