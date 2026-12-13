@@ -168,6 +168,12 @@ textarea{min-height:150px;resize:vertical}
 .after{font-weight:600}
 .mailnote{color:var(--muted);font-size:.9rem}
 @media (max-width:560px){.ship-grid{grid-template-columns:1fr}}
+.ret{grid-column:1/-1;border:1px dashed var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.ret summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style-position:outside}
+.ret[open] summary{margin-bottom:8px}
+.ret-hint,.ret-tip{margin:0;font-size:.85rem;color:var(--muted)}
+.ret-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (max-width:820px){.ret-grid{grid-template-columns:1fr}}
 .consent{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted);cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--accent);padding:0}
 
@@ -455,6 +461,46 @@ footer .coords{font-family:var(--mono)}
         <label for="o-notes">Uwagi <span class="opt">(opcjonalnie)</span></label>
         <input id="o-notes" name="uwagi" placeholder="np. najlepiej dzwonić po 16:00">
       </div>
+      <details class="full ret" id="o-ret">
+        <summary>Dane do zwrotu naprawionej nawigacji <span class="opt">(opcjonalnie)</span></summary>
+        <p class="ret-hint">Podaj je teraz, a odeślę nawigację od razu po naprawie, bez dodatkowego dzwonienia.</p>
+        <div class="ret-grid">
+          <div class="field full">
+            <label for="r-how">Jak odesłać?</label>
+            <select id="r-how">
+              <option value="">— wybierz —</option>
+              <option>Paczkomat InPost</option>
+              <option>Kurier na adres</option>
+              <option>Odbiorę osobiście</option>
+            </select>
+          </div>
+          <div class="field full" id="r-locker-box" hidden>
+            <label for="r-locker">Symbol paczkomatu</label>
+            <input id="r-locker" placeholder="np. BIL02M" autocapitalize="characters" autocomplete="off" maxlength="20">
+            <span class="ret-tip">Znajdziesz go w aplikacji InPost albo na mapie paczkomatów na inpost.pl.</span>
+          </div>
+          <div class="field full r-addr" hidden>
+            <label for="r-street">Ulica i numer</label>
+            <input id="r-street" autocomplete="street-address" placeholder="np. Kościuszki 5/2">
+          </div>
+          <div class="field r-addr" hidden>
+            <label for="r-zip">Kod pocztowy</label>
+            <input id="r-zip" autocomplete="postal-code" inputmode="numeric" placeholder="np. 23-400" maxlength="10">
+          </div>
+          <div class="field r-addr" hidden>
+            <label for="r-city">Miejscowość</label>
+            <input id="r-city" autocomplete="address-level2">
+          </div>
+          <div class="field r-ship" hidden>
+            <label for="r-tel">Telefon do przesyłki <span class="opt">(jeśli inny)</span></label>
+            <input id="r-tel" type="tel" inputmode="tel" autocomplete="off">
+          </div>
+          <div class="field r-ship" hidden>
+            <label for="r-mail">E‑mail do przesyłki <span class="opt">(jeśli inny)</span></label>
+            <input id="r-mail" type="email" autocomplete="off">
+          </div>
+        </div>
+      </details>
       <label class="consent full" for="o-ok">
         <input id="o-ok" type="checkbox" required>
         <span>Zgadzam się na przetwarzanie moich danych przez SleschGPS w celu obsługi tego zgłoszenia i kontaktu ze mną w jego sprawie.</span>
@@ -1920,7 +1966,7 @@ const ZGLOSZENIA_URL = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MI
     document.getElementById('o-pack-first').innerHTML = hasId
       ? 'Napisz na paczce numer zgłoszenia <b>' + o.id + '</b> albo włóż do środka wydrukowaną kartkę.'
       : 'Włóż do paczki kartkę przynajmniej z <b>numerem telefonu kontaktowego</b>.';
-    form.reset(); status.textContent = '';
+    form.reset(); status.textContent = ''; retShow(); document.getElementById('o-ret').open = false;
     form.hidden = true; box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -1939,6 +1985,28 @@ const ZGLOSZENIA_URL = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MI
     var fail = function(){ var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Zaznaczono, skopiuj ręcznie'; setTimeout(function(){ b.textContent = label; }, 2500); };
     try { navigator.clipboard.writeText(t).then(ok, fail); } catch (err) { fail(); }
   });
+  // dane do zwrotu: pokazuj pola zależnie od wybranego sposobu
+  var rHow = document.getElementById('r-how');
+  function retShow(){
+    var v = rHow.value;
+    document.getElementById('r-locker-box').hidden = v !== 'Paczkomat InPost';
+    document.querySelectorAll('.r-addr').forEach(function(el){ el.hidden = v !== 'Kurier na adres'; });
+    document.querySelectorAll('.r-ship').forEach(function(el){ el.hidden = !(v === 'Paczkomat InPost' || v === 'Kurier na adres'); });
+  }
+  rHow.addEventListener('change', retShow);
+  function zwrot(){
+    var z = { sposob: rHow.value, paczkomat: val('r-locker').toUpperCase(), ulica: val('r-street'), kod: val('r-zip'), miasto: val('r-city'), telefon: val('r-tel'), email: val('r-mail') };
+    if (z.sposob !== 'Paczkomat InPost') z.paczkomat = '';
+    if (z.sposob !== 'Kurier na adres') { z.ulica = ''; z.kod = ''; z.miasto = ''; }
+    if (z.sposob !== 'Paczkomat InPost' && z.sposob !== 'Kurier na adres') { z.telefon = ''; z.email = ''; }
+    for (var k in z) if (z[k]) return z;
+    return null;
+  }
+  function zwrotTxt(z){
+    if (!z) return '—';
+    return [z.sposob, z.paczkomat && ('paczkomat ' + z.paczkomat), [z.ulica, [z.kod, z.miasto].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+      z.telefon && ('tel. ' + z.telefon), z.email].filter(Boolean).join(' · ');
+  }
   function viaMail(o){
     return fetch('https://formsubmit.co/ajax/sleschgsm@wp.pl', {
       method: 'POST',
@@ -1946,7 +2014,8 @@ const ZGLOSZENIA_URL = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MI
       body: JSON.stringify({
         _subject: 'Zgłoszenie naprawy: ' + o.urzadzenie + ' – ' + o.klient, _template: 'table', _captcha: 'false',
         'Imię i nazwisko': o.klient, 'Telefon': o.telefon, 'E-mail': o.email || 'nie podano', _replyto: o.email || undefined,
-        'Urządzenie': o.urzadzenie, 'Usterka': o.usterka, 'Dostarczenie': o.dostarczenie, 'Uwagi': o.uwagi || '—'
+        'Urządzenie': o.urzadzenie, 'Usterka': o.usterka, 'Dostarczenie': o.dostarczenie, 'Uwagi': o.uwagi || '—',
+        'Dane do zwrotu': zwrotTxt(o.zwrot)
       })
     }).then(function(r){ return r.json(); }).then(function(j){ if (String(j.success) !== 'true') throw new Error('mail'); });
   }
@@ -1963,6 +2032,7 @@ const ZGLOSZENIA_URL = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MI
     }
     var o = { app: 'SleschGPS-zgloszenie', web: val('o-web'), urzadzenie: val('o-dev'), usterka: val('o-fault'), klient: val('o-name'),
       telefon: val('o-tel'), email: val('o-mail'), dostarczenie: document.getElementById('o-how').value, uwagi: val('o-notes'), zgoda: true };
+    var z = zwrot(); if (z) o.zwrot = z;
     if (o.web) { done(o); return; }
     btn.disabled = true; btn.textContent = 'Wysyłanie…';
     var first = ZGLOSZENIA_URL
