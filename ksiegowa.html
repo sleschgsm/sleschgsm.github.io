@@ -59,8 +59,9 @@ tfoot td{font-weight:700;border-bottom:0}
 .empty{color:var(--muted);padding:18px}
 .printhead{display:none}
 @media print{
-  @page{size:A4 landscape;margin:10mm}
+  @page{size:A4 landscape;margin:0}
   html,body{background:#fff!important;color:#000!important}
+  main{padding:10mm}
   header.top,.bar,.kpis,.noprint{display:none!important}
   main .wrap{padding:0;max-width:none;gap:8px}
   h1{font:bold 16px Arial,sans-serif;text-transform:none}
