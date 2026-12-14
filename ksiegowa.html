@@ -94,9 +94,10 @@ tfoot td{font-weight:700;border-bottom:0}
       <div class="bar">
         <label for="month">Miesiąc</label>
         <select id="month"></select>
-        <button class="btn" type="button" id="print">Drukuj zestawienie</button>
+        <button class="btn" type="button" id="print">Drukuj zestawienie – całość</button>
+        <button class="btn" type="button" id="print2">Drukuj bez faktur KSeF</button>
       </div>
-      <div class="kpis"><div class="kpi"><b id="k-n">0</b><span>wpisów</span></div><div class="kpi"><b id="k-zl">0,00 zł</b><span>przychód</span></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-n">0</b><span>wpisów</span></div><div class="kpi"><b id="k-zl">0,00 zł</b><span>przychód – całość</span></div><div class="kpi"><b id="k-zl2">0,00 zł</b><span>przychód bez faktur KSeF</span></div></div>
       <div class="tablewrap">
         <table>
           <thead><tr><th>Lp.</th><th>Nr ewidencyjny</th><th>Data</th><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Asortyment / usługa</th><th>Dokument</th><th>Płatność</th><th>Stawka</th><th>Kwota</th><th>Notatka</th></tr></thead>
@@ -119,7 +120,7 @@ var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6n
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var MONTHS = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
-  var all = [];
+  var all = [], noKsef = false;
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function zl(n){ return (Number(n) || 0).toLocaleString('pl-PL', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' zł'; }
   function rate(v){ return String(v).replace('.', ',') + '%'; }
@@ -131,7 +132,10 @@ var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6n
     var k = $('month').value;
     var list = all.filter(function(e){ return String(e.data || '').slice(0, 7) === k; })
       .sort(function(a, b){ return (a.lp || 0) - (b.lp || 0); });
-    $('title').textContent = 'Ewidencja sprzedaży – ' + monthName(k);
+    var total = list.reduce(function(a, e){ return a + (e.kwota == null ? 0 : Number(e.kwota)); }, 0);
+    var totalNoK = list.reduce(function(a, e){ return a + (e.kwota == null || e.dokument === 'Faktura KSeF' ? 0 : Number(e.kwota)); }, 0);
+    if (noKsef) list = list.filter(function(e){ return e.dokument !== 'Faktura KSeF'; });
+    $('title').textContent = 'Ewidencja sprzedaży – ' + monthName(k) + (noKsef ? ' (bez faktur KSeF)' : '');
     $('rows').innerHTML = list.length ? list.map(function(e){
       return '<tr><td class="n">' + esc(e.lp) + '</td><td class="nr">' + esc(e.nr) + '</td><td class="n">' + esc(plDate(e.data)) + '</td><td>' + esc(e.klient) +
         '</td><td class="n">' + esc(e.telefon) + '</td><td class="mail">' + esc(e.email) + '</td><td>' + esc(e.opis) + '</td><td>' + esc(e.dokument) + '</td><td>' + esc(e.platnosc || '') +
@@ -146,7 +150,7 @@ var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6n
       return '<tr><td>' + rate(v) + '</td><td class="n">' + zl(p) + '</td><td class="n">' + zl(t) + '</td></tr>';
     }).join('');
     $('t-p').textContent = zl(tp); $('t-r').textContent = zl(tr);
-    $('k-n').textContent = list.length; $('k-zl').textContent = zl(tp);
+    $('k-n').textContent = list.length; $('k-zl').textContent = zl(total); $('k-zl2').textContent = zl(totalNoK);
   }
 
   var key = (location.hash.match(/k=([A-Za-z0-9]+)/) || [])[1] || '';
@@ -166,7 +170,12 @@ var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6n
       var ks = Object.keys(months).sort().reverse();
       $('month').innerHTML = ks.map(function(k){ return '<option value="' + k + '">' + monthName(k) + '</option>'; }).join('');
       $('month').value = cur;
-      $('month').onchange = render; $('print').onclick = function(){ window.print(); };
+      $('month').onchange = render; $('print').onclick = function(){ noKsef = false; render(); window.print(); };
+      $('print2').onclick = function(){
+        noKsef = true; render();
+        window.addEventListener('afterprint', function back(){ window.removeEventListener('afterprint', back); noKsef = false; render(); });
+        window.print();
+      };
       $('loading').hidden = true; $('view').hidden = false; render();
     })
     .catch(function(){ fail('Brak połączenia', 'Sprawdź internet i odśwież stronę.'); });
