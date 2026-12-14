@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ewidencja sprzedaży – SleschGPS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Podgląd ewidencji sprzedaży dla księgowej: wybór miesiąca, tabela wpisów, podsumowanie wg stawek ryczałtu, druk A4 poziomo. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --fg:#17212b; --muted:#566573; --line:#d9e0e6; --head:#eef2f5;
+  --night:#14202b; --night-fg:#e8eef3; --accent:#f2a516; --accent-ink:#1b1400; --err:#c0392b;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f171f;--surface:#16212c;--fg:#e6edf3;--muted:#9fb0bf;--line:#26333f;--head:#1c2935;--night:#0a1118;--err:#ef6b5e;color-scheme:dark}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--night);color:var(--night-fg)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.logo{font:800 1.5rem/1 var(--display);letter-spacing:.02em;text-decoration:none;color:inherit}
+.logo span{color:var(--accent)}
+header.top small{opacity:.75}
+main .wrap{display:grid;gap:18px;padding-block:22px 48px}
+h1{font:800 clamp(1.8rem,5vw,2.4rem)/1.05 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar label{font-weight:600}
+select{font:500 1rem var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:700 1.05rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:.75em 1.2em;border-radius:6px;border:2px solid transparent;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,select:focus-visible{outline:3px solid #3fa7f5;outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:160px}
+.kpi b{display:block;font:600 1.4rem var(--mono);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--head);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.nr{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+td.mail{overflow-wrap:anywhere;min-width:140px}
+tfoot td{font-weight:700;border-bottom:0}
+.sum{max-width:520px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:8px}
+.msg b{font:800 1.6rem/1.1 var(--display);text-transform:uppercase}
+.msg p{margin:0;color:var(--muted)}
+.empty{color:var(--muted);padding:18px}
+.printhead{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff!important;color:#000!important}
+  header.top,.bar,.kpis,.noprint{display:none!important}
+  main .wrap{padding:0;max-width:none;gap:8px}
+  h1{font:bold 16px Arial,sans-serif;text-transform:none}
+  .sub{color:#333;font:11px Arial,sans-serif}
+  td.nr{font:10.5px Arial,sans-serif}
+  .tablewrap{border:0;overflow:visible;border-radius:0;background:#fff}
+  table{font:10.5px/1.35 Arial,sans-serif;color:#000}
+  th,td{border:1px solid #888;padding:3px 5px;color:#000;background:#fff}
+  th{background:#eee!important;font-size:9.5px;text-transform:none;letter-spacing:0}
+  tr{page-break-inside:avoid}
+  .sum{max-width:360px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="logo">Slesch<span>GPS</span></span>
+    <small>Podgląd dla księgowej · tylko do odczytu</small>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div>
+      <h1 id="title">Ewidencja sprzedaży</h1>
+      <p class="sub">SleschGPS Beniamin Dziura · ul. Włosiankarska 15/37, 23-400 Biłgoraj · VAT: zwolniony<span id="upd"></span></p>
+    </div>
+    <p id="loading">Wczytuję ewidencję…</p>
+    <div class="msg" id="err" hidden><b id="err-t"></b><p id="err-p"></p></div>
+    <div id="view" hidden style="display:grid;gap:18px">
+      <div class="bar">
+        <label for="month">Miesiąc</label>
+        <select id="month"></select>
+        <button class="btn" type="button" id="print">Drukuj zestawienie</button>
+      </div>
+      <div class="kpis"><div class="kpi"><b id="k-n">0</b><span>wpisów</span></div><div class="kpi"><b id="k-zl">0,00 zł</b><span>przychód</span></div></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Lp.</th><th>Nr ewidencyjny</th><th>Data</th><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Asortyment / usługa</th><th>Dokument</th><th>Płatność</th><th>Stawka</th><th>Kwota</th><th>Notatka</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="tablewrap sum">
+        <table>
+          <thead><tr><th>Stawka ryczałtu</th><th>Przychód</th><th>Ryczałt (orientacyjnie)</th></tr></thead>
+          <tbody id="rates"></tbody>
+          <tfoot><tr><td>Razem</td><td class="n" id="t-p"></td><td class="n" id="t-r"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+// Ten sam skrypt Google co formularz zgłoszeń i strona statusu.
+var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6nWtDd0Olc06py3HKPzfzyB-6cVGK5aI_jfOzcWmwg/exec";
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MONTHS = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+  var all = [];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function zl(n){ return (Number(n) || 0).toLocaleString('pl-PL', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' zł'; }
+  function rate(v){ return String(v).replace('.', ',') + '%'; }
+  function plDate(s){ var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '.' + m[2] + '.' + m[1] : String(s || ''); }
+  function monthName(k){ var p = k.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
+  function fail(t, p){ $('loading').hidden = true; $('err-t').textContent = t; $('err-p').textContent = p; $('err').hidden = false; }
+
+  function render(){
+    var k = $('month').value;
+    var list = all.filter(function(e){ return String(e.data || '').slice(0, 7) === k; })
+      .sort(function(a, b){ return (a.lp || 0) - (b.lp || 0); });
+    $('title').textContent = 'Ewidencja sprzedaży – ' + monthName(k);
+    $('rows').innerHTML = list.length ? list.map(function(e){
+      return '<tr><td class="n">' + esc(e.lp) + '</td><td class="nr">' + esc(e.nr) + '</td><td class="n">' + esc(plDate(e.data)) + '</td><td>' + esc(e.klient) +
+        '</td><td class="n">' + esc(e.telefon) + '</td><td class="mail">' + esc(e.email) + '</td><td>' + esc(e.opis) + '</td><td>' + esc(e.dokument) + '</td><td>' + esc(e.platnosc || '') +
+        '</td><td class="n">' + esc(rate(e.stawka)) + '</td><td class="n">' + (e.kwota == null ? '—' : esc(zl(e.kwota))) + '</td><td>' + esc(e.notatka) + '</td></tr>';
+    }).join('') : '<tr><td colspan="12" class="empty">Brak wpisów w tym miesiącu.</td></tr>';
+    var by = {};
+    list.forEach(function(e){ if (e.kwota == null) return; var r = String(e.stawka); by[r] = (by[r] || 0) + Number(e.kwota); });
+    var keys = Object.keys(by).map(Number).sort(function(a, b){ return b - a; });
+    var tp = 0, tr = 0;
+    $('rates').innerHTML = keys.map(function(v){
+      var p = Math.round(by[v] * 100) / 100, t = Math.round(by[v] * v) / 100; tp += p; tr += t;
+      return '<tr><td>' + rate(v) + '</td><td class="n">' + zl(p) + '</td><td class="n">' + zl(t) + '</td></tr>';
+    }).join('');
+    $('t-p').textContent = zl(tp); $('t-r').textContent = zl(tr);
+    $('k-n').textContent = list.length; $('k-zl').textContent = zl(tp);
+  }
+
+  var key = (location.hash.match(/k=([A-Za-z0-9]+)/) || [])[1] || '';
+  if (!key) { fail('Brak klucza w linku', 'Otwórz pełny link otrzymany od SleschGPS.'); return; }
+  fetch(API + '?action=ksiegowa&k=' + encodeURIComponent(key))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) {
+        if (j && j.error === 'auth') fail('Link nie działa', 'Link został wyłączony albo zmieniony. Poproś SleschGPS o aktualny link.');
+        else fail('Nie udało się wczytać ewidencji', 'Spróbuj ponownie za chwilę.');
+        return;
+      }
+      all = Array.isArray(j.wpisy) ? j.wpisy : [];
+      if (j.updated) { var d = new Date(j.updated), p = function(n){ return String(n).padStart(2, '0'); }; $('upd').textContent = ' · stan na ' + p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+      var now = new Date(), cur = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+      var months = {}; months[cur] = 1; all.forEach(function(e){ if (e.data) months[String(e.data).slice(0, 7)] = 1; });
+      var ks = Object.keys(months).sort().reverse();
+      $('month').innerHTML = ks.map(function(k){ return '<option value="' + k + '">' + monthName(k) + '</option>'; }).join('');
+      $('month').value = cur;
+      $('month').onchange = render; $('print').onclick = function(){ window.print(); };
+      $('loading').hidden = true; $('view').hidden = false; render();
+    })
+    .catch(function(){ fail('Brak połączenia', 'Sprawdź internet i odśwież stronę.'); });
+})();
+</script>
+</body>
+</html>
