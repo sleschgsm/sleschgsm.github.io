@@ -101,7 +101,7 @@ tfoot td{font-weight:700;border-bottom:0}
       <div class="kpis"><div class="kpi"><b id="k-n">0</b><span>wpisów</span></div><div class="kpi"><b id="k-zl">0,00 zł</b><span>przychód – całość</span></div><div class="kpi"><b id="k-zl2">0,00 zł</b><span>przychód bez faktur KSeF</span></div></div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Lp.</th><th>Nr ewidencyjny</th><th>Data</th><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Asortyment / usługa</th><th>Dokument</th><th>Płatność</th><th>Stawka</th><th>Kwota</th><th>Notatka</th></tr></thead>
+          <thead><tr><th>Lp.</th><th>Nr ewidencyjny</th><th>Data</th><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Adres</th><th>Asortyment / usługa</th><th>Dokument</th><th>Płatność</th><th>Stawka</th><th>Kwota</th><th>Notatka</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -139,9 +139,9 @@ var API = "https://script.google.com/macros/s/AKfycbxBYGeR00aFhi9MIu3mN5xn30nI6n
     $('title').textContent = 'Ewidencja sprzedaży – ' + monthName(k) + (noKsef ? ' (bez faktur KSeF)' : '');
     $('rows').innerHTML = list.length ? list.map(function(e){
       return '<tr><td class="n">' + esc(e.lp) + '</td><td class="nr">' + esc(e.nr) + '</td><td class="n">' + esc(plDate(e.data)) + '</td><td>' + esc(e.klient) +
-        '</td><td class="n">' + esc(e.telefon) + '</td><td class="mail">' + esc(e.email) + '</td><td>' + esc(e.opis) + '</td><td>' + esc(e.dokument) + '</td><td>' + esc(e.platnosc || '') +
+        '</td><td class="n">' + esc(e.telefon) + '</td><td class="mail">' + esc(e.email) + '</td><td>' + esc(e.adres || '') + '</td><td>' + esc(e.opis) + '</td><td>' + esc(e.dokument) + '</td><td>' + esc(e.platnosc || '') +
         '</td><td class="n">' + esc(rate(e.stawka)) + '</td><td class="n">' + (e.kwota == null ? '—' : esc(zl(e.kwota))) + '</td><td>' + esc(e.notatka) + '</td></tr>';
-    }).join('') : '<tr><td colspan="12" class="empty">Brak wpisów w tym miesiącu.</td></tr>';
+    }).join('') : '<tr><td colspan="13" class="empty">Brak wpisów w tym miesiącu.</td></tr>';
     var by = {};
     list.forEach(function(e){ if (e.kwota == null) return; var r = String(e.stawka); by[r] = (by[r] || 0) + Number(e.kwota); });
     var keys = Object.keys(by).map(Number).sort(function(a, b){ return b - a; });
